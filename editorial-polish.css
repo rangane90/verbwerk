@@ -1,0 +1,224 @@
+/* Editorial material system. Neutral canvas, flat content sheets and a single
+   restrained accent. This layer replaces the visual density of earlier prototypes. */
+:root{
+ --canvas:#F5F5F7;--canvas-depth:#F5F5F7;--bg:var(--canvas);
+ --glass:rgba(255,255,255,.78);--surface:var(--glass);--content:rgba(255,255,255,.78);
+ --card:#fff;--control:#eeeef1;--hover:#e9e9ed;--ink:#202126;--muted:#62636b;
+ --line:rgba(31,35,43,.13);--edge:rgba(255,255,255,.90);
+ --accent:#245ad7;--accent-hover:#1948bb;--accent-ink:#214cb8;--accent-wash:#e8efff;
+ --shadow:0 1px 3px #20252b0a,0 8px 24px #20252b08;
+ --float-shadow:0 1px 2px #20252b0b,0 12px 30px #20252b0b;
+ --vw-radius:14px;--vw-gap:24px;--motion:ease-out;
+}
+:root[data-theme=dark]{
+ --canvas:#111113;--canvas-depth:#111113;--bg:var(--canvas);
+ --glass:rgba(28,28,31,.75);--surface:var(--glass);--content:rgba(28,28,31,.75);
+ --card:#212124;--control:#252529;--hover:#303037;--ink:#f4f4f6;--muted:#b3b3bd;
+ --line:rgba(255,255,255,.12);--edge:rgba(255,255,255,.08);
+ --accent:#3766dc;--accent-hover:#2754be;--accent-ink:#a4bcff;--accent-wash:#253354;
+ --shadow:0 1px 3px #0002,0 8px 24px #0002;--float-shadow:0 1px 2px #0003,0 12px 30px #0004;
+}
+:root body,:root[data-theme=dark] body{background:var(--canvas);background-attachment:scroll}
+:root body .top,:root body .tabs{box-shadow:inset 0 1px 0 var(--edge),var(--float-shadow)}
+:root body .btn:not(.ghost):not(.secondary){box-shadow:none;background:var(--accent);border:1px solid transparent}
+:root body :is(.btn,.mac-control,.theme-toggle,.pill,.mode-card,.quizopt,.word-card,.tabs button,.studio-token){transition:background-color .17s ease-out,border-color .17s ease-out,color .17s ease-out,transform .15s ease-out}
+:root body :is(.btn,.mac-control,.theme-toggle,.pill,.mode-card,.quizopt,.word-card,.studio-token):hover:not(:disabled){transform:none;box-shadow:none;border-color:var(--card-hover-border)}
+:root body :is(.btn,.mac-control,.theme-toggle,.pill,.mode-card,.quizopt,.studio-token):active:not(:disabled){transform:scale(.985);transition-duration:.15s}
+:root body .word-link:hover span{transform:none}
+:root body .ui-icon{height:17px;width:17px;flex:none;vertical-align:-.15em;color:currentColor;pointer-events:none}
+:root body .word-link .ui-icon{width:15px;height:15px;color:var(--muted)}
+:root body .studio-symbol{background:none;border:0;border-radius:0;color:var(--muted);height:32px;width:28px}
+:root body .studio-symbol svg,:root body .tabs .ico svg{stroke-width:1.75}
+:root body .studio-task [data-studio-action="normal"]::before{content:none}
+:root body .studio-task [data-studio-action="slow"]::before{font-family:var(--mono-font);font-weight:500;content:'0.7×'}
+/* A sheet is one border, many rows. No per-word shadows or blur. */
+:root body .sheet-list{
+ display:flex;flex-direction:column;gap:0;min-width:0;padding:0;
+ background:var(--content);border:1px solid var(--line);border-radius:var(--vw-radius);
+ box-shadow:inset 0 1px 0 var(--edge);overflow:hidden;
+}
+:root body .sheet-list>.card,:root body .sheet-list>.word-card{
+ margin:0;padding:18px 22px;min-height:0;border:0;border-bottom:1px solid var(--line);
+ border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;
+}
+:root body .sheet-list>:last-child{border-bottom:0}
+:root body .sheet-list>.word-card:hover,:root body #todayList>.card:hover{background:var(--control);transform:none;box-shadow:none;border-color:var(--line)}
+:root body .sheet-list>.word-card:focus-within,:root body #todayList>.card:focus-visible{
+ outline:2px solid var(--focus);outline-offset:-2px;
+}
+:root body .sheet-list .word-card-open:focus-visible{outline-offset:-3px}
+:root body .sheet-list .verb-row .meaning{margin-top:4px}
+:root body .sheet-list .meta,:root body .sheet-list .small{margin-top:4px}
+:root body #todayList{display:flex;gap:0}
+:root body #todayList>.card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px;min-height:0;padding:16px 22px;border-radius:0}
+:root body #todayList>.card .verb{font-size:21px;font-weight:650;line-height:1.15}
+:root body #todayList>.card .meta{margin:0;text-align:left;font-size:13px;font-weight:450}
+:root body #library #generalLibraryList{display:flex;gap:0;background:var(--content);border-color:var(--line)}
+:root body #library #generalLibraryList>.word-card{min-height:0;padding:18px 22px;border-bottom:1px solid var(--line)}
+:root body #library #generalLibraryList>.word-card:last-child{border-bottom:0}
+:root body #library .sheet-list .word-card .actions{gap:6px;margin-top:8px}
+:root body #library .sheet-list .word-card .btn{border-color:transparent;background:transparent;color:var(--ink);box-shadow:none}
+:root body #library .sheet-list .word-card .btn:hover{border-color:var(--line);background:var(--control)}
+:root body #library .sheet-list .word-card .btn[aria-pressed=true]{color:var(--ink);font-weight:650}
+:root body #library .sheet-list .word-card .word-link{font-size:22px}
+:root body #library .sheet-list .frequency-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
+:root body #library .sheet-list .frequency-entry .actions{margin:0;justify-content:flex-end}
+:root body #library .grammar-sheet>.grammar-card{padding:24px}
+:root body #library .grammar-card .example{background:transparent;border:0;border-radius:0;padding:8px 0;margin:6px 0;color:var(--ink)}
+:root body #library .grammar-card h3{margin:0 0 8px}
+:root body #library .grammar-card p{max-width:70ch;margin:6px 0 12px}
+:root body #library #grammarPanel>.frequency-intro,:root body #library #frequencyPanel>.frequency-intro{background:transparent;border:0;box-shadow:none;padding:0 0 8px}
+:root body #library #pilotPanel>.card:not(.word-card){background:transparent;border:0;box-shadow:none;padding:8px 0}
+:root body #library .vocabulary-tools{background:transparent;border:0;padding:0}
+:root body #library .vocabulary-tools .vocabulary-tools{margin:4px 0 0}
+:root body #library .vocabulary-tools .search{border-radius:10px;background:var(--content)}
+/* Rhythm: the primary lesson is larger, secondary routes become rows. */
+:root[data-look=studio] body #home:not(.hidden){gap:24px;align-items:start}
+:root[data-look=studio] body #home>.hero{padding-block:4px 0;gap:4px 32px}
+:root body #home .hero h1{margin:4px 0 7px!important}
+:root body #home .daily-panel .section-head{margin:0 0 8px}
+:root body #home .daily-panel .daily-feature{
+ padding:24px;min-height:0;display:block;background:var(--content);
+ border-radius:var(--vw-radius);box-shadow:var(--shadow);backdrop-filter:none;
+}
+:root body #home .daily-feature .verb-row{gap:8px}
+:root body #home .daily-feature .progress{margin-top:24px}
+:root body #home .daily-feature .actions{margin-top:16px!important}
+:root body #home>#studioHome{padding:20px 22px;align-self:start;border-radius:var(--vw-radius);box-shadow:none;background:var(--content);backdrop-filter:none}
+:root body #home>#studioHome>p:not(.studio-count),:root body #practiceHome>#studioPractice>p:not(.studio-count){display:none}
+:root body #home>#studioHome h2,:root body #practiceHome>#studioPractice h2{margin:0 0 12px}
+:root body .studio-row{min-height:0;padding:16px 0;gap:12px}
+:root body .studio-row h3{margin:0;font-size:16px}
+:root body .studio-row p{margin:4px 0 0}
+:root body #home .frequency-intro{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 0}
+:root body #home .frequency-intro .sub{display:none}
+:root body #home .frequency-intro .actions .btn:not(.ghost){background:var(--control);color:var(--ink);border:1px solid var(--line)}
+:root body #home .frequency-intro h2{margin-bottom:4px}
+:root body #home .today-words .section-head{margin:0 0 12px}
+:root body #home .home-footer{margin:0;gap:8px}
+:root body #home .reference-panel,:root body #home>.tweak-trigger{margin-block:0;min-height:0}
+:root body #practiceHome:not(.hidden){gap:24px}
+:root body #practiceHome #studioPractice{display:block;width:100%;margin:0;padding:22px 24px;background:var(--content);border:1px solid var(--line);border-radius:var(--vw-radius);box-shadow:none}
+:root body #practiceHome #studioPractice .studio-row{display:flex;flex-direction:row;align-items:center;padding:16px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+:root body #practiceHome #studioPractice .studio-row .btn{width:auto;margin:0;flex:none}
+:root body #practiceHome #studioPractice .studio-row .btn[data-studio=review]{min-width:76px}
+:root body #practiceHome #studioPractice .studio-row>div{flex:1}
+:root body .practice-groups{gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+:root body .practice-groups .practice-verbs{height:auto;grid-row:1/3;align-self:start;padding:22px}
+:root body .practice-groups .practice-group{gap:8px}
+:root body .practice-groups .practice-group .card{padding:20px;box-shadow:none}
+:root body .practice-groups .practice-group .section-head h2{margin:0}
+:root body .mode-grid{
+ display:flex;flex-direction:column;gap:0;margin-top:12px;
+ border-top:1px solid var(--line);
+}
+:root body .mode-grid .mode-card{
+ display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;
+ align-items:center;column-gap:12px;row-gap:4px;justify-content:start;
+ min-height:0;width:100%;padding:16px 0;background:transparent;
+ border:0;border-bottom:1px solid var(--line);border-radius:0;
+ box-shadow:none;backdrop-filter:none;transform:none;
+}
+:root body .mode-grid .mode-card:last-child{border-bottom:0}
+:root body .mode-grid .mode-card .ui-icon{grid-column:1;grid-row:1/3;align-self:center;color:var(--muted)}
+:root body .mode-grid .mode-card>b{grid-column:2;grid-row:1;margin:0;font-size:15px;font-weight:650;}
+:root body .mode-grid .mode-card>small{grid-column:2;grid-row:2;margin:0;font-size:13px;line-height:1.45}
+:root body .mode-grid .mode-card:hover{background:var(--control);box-shadow:none}
+:root body .mode-grid .mode-card.active{background:var(--accent-wash);color:var(--accent-ink);padding-inline:10px;border-color:var(--line)}
+:root body .mode-grid .mode-card.active .ui-icon{color:var(--accent-ink)}
+:root body #articlePage>.mode-grid{background:var(--content);border:1px solid var(--line);border-radius:var(--vw-radius);padding:4px 20px}
+:root body #articlePage>.mode-grid .mode-card{padding:16px 0}
+:root body #practiceSetup .mode-grid .mode-card{padding:16px 8px}
+/* Learning: one primary sheet. Separate examples with hairlines, not nested tiles. */
+:root body #lesson #sessionContent .card,:root body #review #reviewContent .card,:root body #verbDetailContent .card{
+ box-shadow:var(--shadow);border:1px solid var(--line);background:var(--content);border-radius:var(--vw-radius);
+}
+:root body .detail-lead{padding-bottom:20px;margin-bottom:24px}
+:root body .detail-sections{gap:24px 28px}
+:root body .detail-block h3{margin:0 0 12px}
+:root body .detail-block .casebox,:root body .detail-block .example,
+:root body #verbDetailContent .detail-lead .casebox{
+ background:transparent;border:0;border-radius:0;padding:8px 0;margin:0;
+}
+:root body .detail-block .casebox + .casebox,:root body .detail-block .example + .example{border-top:1px solid var(--line)}
+:root body #review .studio-task .model{padding:16px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+:root body #review .studio-task .model .phrase{font-family:var(--heading-font);font-size:clamp(23px,3vw,30px);letter-spacing:-.02em;line-height:1.3}
+:root body #review .studio-task:has(#studioAudioStatus) .actions:has([data-studio-action="normal"]){background:transparent;border:0;border-radius:0;min-height:0;padding:8px 0;justify-content:flex-start}
+:root body #review .studio-task .studio-build-area{background:transparent;border-color:var(--line);border-radius:10px}
+:root body #review .studio-task h2{margin:24px 0 8px}
+:root body #review .studio-task .task-prompt{margin:4px 0 16px}
+:root body #review .studio-task .studio-step span{font-size:12px}
+:root.toolbar-has-progress body #review .studio-task .studio-step span{display:none}
+:root body #review .studio-task [data-studio-action="normal"]{font-weight:650}
+:root body #review .quizopt{background:transparent;border:1px solid var(--line);border-radius:10px}
+:root body #review .quizopt.chosen{background:var(--accent-wash);border-color:var(--focus)}
+/* Progress and settings: one sheet per section, controls as accessible rows. */
+:root body #progressPage .progress-metric-grid{display:flex;flex-direction:column;gap:0;background:var(--content);border:1px solid var(--line);border-radius:var(--vw-radius);overflow:hidden}
+:root body #progressPage .progress-metric-grid>.card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:20px 24px}
+:root body #progressPage .progress-metric-grid>.card+.card{border-top:1px solid var(--line)}
+:root body #progressPage .progress-metric-grid>.card .verb-row{justify-content:flex-start;gap:clamp(30px,8vw,95px)}
+:root body #progressPage>.section-head{margin-top:28px;margin-bottom:12px}
+:root body #progressPage>.card{padding:0 20px;box-shadow:none}
+:root body #progressPage>.card>.btn{justify-content:flex-start;display:flex;width:100%;min-height:54px;margin:0!important;padding:14px 0;border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;box-shadow:none;text-align:left;font-size:15px}
+:root body #progressPage>.card>.btn:last-child{border-bottom:0;color:#a33b37}
+:root[data-theme=dark] body #progressPage>.card>.btn:last-child{color:#f39490}
+:root body #progressPage>.card>.btn:hover{background:var(--control)}
+:root body #progressPage>.card>.btn:focus-within{outline:2px solid var(--focus);outline-offset:-2px}
+@media(max-width:650px){
+ :root[data-look=studio] body #home:not(.hidden){gap:22px!important}
+ :root[data-look=studio] body #home>.hero{padding-inline:2px!important}
+ :root body #home #studioHome{padding:16px!important}
+ :root body #home .studio-row{padding:13px 0;gap:8px}
+ :root body #home .daily-feature .actions .btn{font-size:13px}
+ :root body #home .frequency-intro{padding:14px 1px!important}
+ :root body #todayList>.card{grid-template-columns:1fr;padding:16px;gap:5px}
+ :root body #todayList>.card .meta{font-size:12px}
+ :root body .sheet-list>.card,:root body .sheet-list>.word-card{padding:16px}
+ :root body #library #generalLibraryList>.word-card{padding:16px;gap:4px}
+ :root body #library .sheet-list .frequency-entry{display:block}
+ :root body #library .sheet-list .frequency-entry .actions{justify-content:flex-start;margin-top:6px}
+ :root body #library .grammar-sheet>.grammar-card{padding:18px}
+ :root body #library .vocabulary-tools{padding:0}
+ :root body #practiceHome:not(.hidden){gap:24px}
+ :root body #practiceHome #studioPractice{padding:16px}
+ :root body #practiceHome #studioPractice .studio-row{padding:13px 0;gap:8px}
+ :root body #practiceHome #studioPractice .studio-row .btn{min-width:62px;padding:8px 10px}
+ :root body .practice-groups{display:flex;flex-direction:column;gap:24px}
+ :root body .practice-groups .practice-verbs,:root body .practice-groups .practice-group .card{padding:18px}
+ :root body #review .studio-task:has(#studioAudioStatus) .actions:has([data-studio-action="normal"]){padding:4px 0}
+ :root body #review .studio-task h2{margin-top:20px}
+ :root body #progressPage .progress-metric-grid>.card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Final optical checks: strong selectors override historical practice grids. */
+:root[data-look=studio] body #home>.daily-panel{align-self:start;display:block}
+:root[data-look=studio] body #home>.daily-panel .daily-feature{flex:none}
+:root[data-look=studio] body #home>.frequency-intro{padding:16px 0}
+:root body #home #studioHome .btn[data-studio=review]{background:var(--control);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+:root body .practice-groups>.practice-verbs{grid-row:auto}
+:root body .practice-side{display:flex;flex-direction:column;gap:24px;min-width:0}
+:root body #practiceHome .mode-grid{display:flex;gap:0;flex-direction:column}
+:root body #practiceHome .mode-grid .mode-card{
+ display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto;
+ min-height:0;padding:16px 4px;gap:4px 12px;align-items:center;
+ background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;
+}
+:root body #practiceHome .mode-grid .mode-card:last-child{border-bottom:0}
+:root body #practiceHome .mode-grid .mode-card:hover{background:var(--control)}
+:root body #practiceHome .mode-grid .mode-card .ui-icon{grid-column:1;grid-row:1/3;justify-self:start;margin:0}
+:root body #practiceHome .mode-grid .mode-card>b{grid-column:2;grid-row:1;margin:0}
+:root body #practiceHome .mode-grid .mode-card>small{grid-column:2;grid-row:2;margin:0}
+:root body #progressPage>.card>label.btn{display:flex!important;text-align:left!important;align-items:center}
+@media(max-width:650px){:root[data-look=studio] body #home>.frequency-intro{padding:14px 0!important}:root body .practice-side{width:100%}}
+
+/* Alternate dictionary collections share the same utility-row ergonomics. */
+:root body #library :is(#articleLibrary,#libraryList,#pilotList)>.word-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) auto;grid-template-rows:auto auto;gap:4px 18px;align-items:center}
+:root body #library :is(#articleLibrary,#libraryList,#pilotList)>.word-card .verb-row{grid-column:1;grid-row:1/3;min-width:0}
+:root body #library :is(#articleLibrary,#libraryList,#pilotList)>.word-card>.meta{grid-column:2;margin:0}
+:root body #library :is(#articleLibrary,#libraryList,#pilotList)>.word-card>.actions{grid-column:3;grid-row:1/3;justify-content:flex-end;margin:0!important;gap:6px;max-width:320px}
+:root body #library :is(#articleLibrary,#libraryList,#pilotList)>.word-card>.actions .btn{margin:0!important;padding:8px 10px}
+@media(max-width:650px){
+ :root body #library :is(#articleLibrary,#libraryList,#pilotList)>.word-card{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+ :root body #library :is(#articleLibrary,#libraryList,#pilotList)>.word-card>.actions{justify-content:flex-start;max-width:none;padding-top:6px}
+}

@@ -62,3 +62,8 @@ Bilingual examples and grammar that require editorial review are labeled in the 
 The V11 development copy contains the locally reviewed study export 2026-11-11.4, generated from data/vocabulary/verbwerk-v11-study-reviewed.sqlite. Review batches v11-vocabulary-review-01 through -66 preserve the source hash and decision trail. The 3,598 candidate-only example fields are resolved: 2,941 source examples were accepted after review and 657 were replaced with editorial examples. All 471 candidate noun-plural fields are reviewed. No candidate-only bilingual examples or candidate noun plurals remain. The review also corrected several prior entry-to-gloss mismatches and separated the noun Cross from the distinct adverb cross.
 
 Other candidate grammar fields remain in the data and stay labeled and excluded from scored questions. The study database passes SQLite integrity and foreign-key checks; its 5,396 stable entry IDs are retained. The export and review scripts verify input and output hashes, and the offline asset cache version is updated for this build.
+## V12 Editorial Glass release
+
+The vocabulary, stable identifiers and existing device-local learner state remain unchanged. The updated UI uses a floating focus toolbar, local fonts, neutral glass sheets, Deeper Practice and Listening Lab. The latter uses device German text-to-speech and self-assessment, not automated pronunciation grading. Existing backup files remain supported; export a backup before updating if you wish.
+
+See DESIGN.md and VISUAL_AUDIT.md for design changes. The main release URL remains the existing GitHub Pages URL.

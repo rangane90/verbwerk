@@ -1,0 +1,351 @@
+/* Each visual mode shares the same learner data and practice engine. */
+:root{--surface:rgba(255,255,255,.82);--ambient-a:rgba(0,178,137,.12);--ambient-b:rgba(91,151,186,.14);--focus:#147f6c;--bg:#f3f5f7;--card:#fff;--ink:#17202b;--muted:#52606b;--line:#cbd6da;--green:#107d66;--green-dark:#075b4b;--mint:#e2f2eb;--gold:#f3e7ca;--shadow:none}
+:root[data-theme=dark]{--surface:rgba(29,34,37,.9);--ambient-a:rgba(0,178,137,.12);--ambient-b:rgba(153,111,58,.09);--bg:#0a0b0d;--card:#191d20;--ink:#f4f6f7;--muted:#afb8bf;--line:#3a4248;--green:#16745f;--green-dark:#a8e8d8;--mint:#203e34;--focus:#7ae3c1;--shadow:none}
+body{background:var(--bg);background-attachment:fixed;min-height:100vh}
+:root[data-theme=dark] body{background:var(--bg)}
+.app{max-width:1000px;padding-inline:20px}
+.top{margin:0 0 16px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--surface);border:1px solid var(--line);border-radius:0 0 24px 24px;backdrop-filter:blur(16px);box-shadow:none}
+.top-start{min-width:0;gap:8px}.brand{letter-spacing:-.03em}.brand span{color:var(--green-dark)}
+.theme-toggle{border-radius:50%;box-shadow:none}
+.card,.mode-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:none}.card{padding:clamp(16px,3vw,24px)}
+.hero,:root[data-theme=dark] .hero{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:none;padding:clamp(20px,4vw,36px);backdrop-filter:blur(16px)}
+.hero:after{display:none}.hero .eyebrow,:root[data-theme=dark] .hero .eyebrow{color:var(--muted);letter-spacing:.04em}
+.hero h1{font-size:clamp(29px,5vw,47px);letter-spacing:-.035em;line-height:1.04;margin:10px 0}
+.hero p,:root[data-theme=dark] .hero p{color:var(--muted);font-size:15px;margin-bottom:20px;line-height:1.5}
+.hero .stats{gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:14px}
+.hero .stat{background:transparent;border:0;border-radius:0;padding:4px 8px;min-width:0}
+.hero .stat+.stat{border-left:1px solid var(--line)}
+.hero .stat b{font-variant-numeric:tabular-nums;font-size:clamp(19px,4vw,28px)}.hero .stat small{color:var(--muted);font-size:12px}
+#home .section-head h2,#practiceHome .section-head h2{font-size:20px;letter-spacing:-.025em}
+#home .section-head,#practiceHome .section-head{gap:10px}
+.daily-panel .card{margin-top:0}.daily-panel .section-head{margin-top:16px}
+#home .frequency-intro{background:var(--surface)}
+.studio-panel{align-self:start;margin:16px 0 10px}.studio-panel h2{font-size:23px;margin:0 0 5px;letter-spacing:-.025em}
+.studio-panel>p{margin:0 0 14px;color:var(--muted);line-height:1.5}
+.studio-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid var(--line)}
+.studio-row>div{flex:1;min-width:0}.studio-row h3{margin:0;font-size:15px}.studio-row p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
+.studio-row .btn{flex:none;padding-inline:13px;min-width:76px}
+.studio-symbol{width:37px;height:37px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;flex:none;color:var(--green-dark);background:var(--mint)}
+.studio-symbol svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.studio-count{font-variant-numeric:tabular-nums}
+.tabs,:root[data-theme=dark] .tabs{left:50%;right:auto;transform:translateX(-50%);bottom:calc(9px + env(safe-area-inset-bottom));width:min(calc(100% - 24px),480px);padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);backdrop-filter:blur(20px);box-shadow:0 8px 22px rgba(0,0,0,.13);gap:3px}
+.tabs button{flex:1;min-width:0;max-width:none;border-radius:999px;min-height:49px}.tabs button.active{background:var(--mint);color:var(--green-dark)}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+#reviewContent .card{padding:clamp(18px,4vw,30px)}
+.studio-task h2{margin:0 0 12px;font-size:clamp(22px,4vw,32px);letter-spacing:-.025em}
+.studio-task .task-prompt{font-size:18px;line-height:1.5;color:var(--ink)}
+.studio-step{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:0 0 12px}
+.studio-build-area{display:flex;gap:7px;flex-wrap:wrap;min-height:63px;align-content:center;border:1px dashed var(--line);border-radius:14px;margin:16px 0;padding:12px;background:var(--card)}
+.studio-token-bank{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.studio-token{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;min-height:44px;padding:9px 12px;font-size:16px;max-width:100%;overflow-wrap:anywhere}
+.studio-token:disabled{opacity:.35}.studio-task .actions{margin-top:18px}.studio-task .feedback{border-radius:14px;padding:15px;margin-top:16px;line-height:1.55}.studio-task textarea{min-height:100px;border:1px solid var(--line);border-radius:13px;padding:12px;width:100%;color:var(--ink);background:var(--card);font-size:16px;resize:vertical}
+.studio-task label{display:block;font-weight:650;margin:15px 0 7px}.studio-task .sub{font-size:13px}
+.studio-task .phrase{font-size:21px;line-height:1.45;margin:7px 0 2px;color:var(--ink)}
+.studio-task .model{padding:15px;border:1px solid var(--line);background:var(--card);border-radius:14px;margin-top:14px}
+.studio-task .model p{margin:6px 0 0;color:var(--muted)}
+.studio-token:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.studio-task .actions .btn{white-space:normal}.tag{border:1px solid var(--line);font-size:11px}
+@media(min-width:800px){:root[data-look=studio] #home:not(.hidden){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0 18px;align-items:start}:root[data-look=studio] #home>.hero,:root[data-look=studio] #home>.today-words,:root[data-look=studio] #home>.home-footer{grid-column:1/-1}:root[data-look=studio] #home>.studio-panel{grid-column:2;grid-row:2/4}:root[data-look=studio] #home>.frequency-intro{grid-column:1}}
+/* Warm notebook: editorial type and a quieter single-column reading rhythm. */
+/* Focus: high contrast, no ambient decoration competing with the task. */
+@media(max-width:480px){.app{padding-inline:13px}.top{padding-inline:9px;margin-bottom:10px}.top-start{gap:5px}.brand{font-size:19px}.back-button{padding:8px}.back-button span{display:none}.studio-row{gap:9px}.studio-row .btn{font-size:13px;padding-inline:10px;min-width:62px}.studio-symbol{width:30px;height:30px;border-radius:10px}.studio-symbol svg{width:16px;height:16px}.studio-row h3{font-size:14px}.studio-row p{font-size:12px}.studio-task .actions .btn{flex:1}.hero .stat small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Keep controls opaque enough for reading over the ambient canvas. */
+:root body .brand{color:var(--ink)}:root body .brand span{color:var(--green-dark)}
+:root body .theme-toggle{background:var(--card);color:var(--ink)}
+:root body .btn{background:var(--green);color:white;opacity:1}
+:root body .btn.secondary{background:var(--mint);color:var(--green-dark)}
+:root body .btn.ghost{background:var(--card);color:var(--ink)}
+:root body .btn:disabled{opacity:.5}
+:root body .tabs button{color:var(--muted)}
+:root body .tabs button.active{background:var(--mint);color:var(--green-dark)}
+@media(max-width:600px){
+  .top{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px;border-radius:0 0 18px 18px}
+  .hero,:root[data-theme=dark] .hero{padding:15px 16px}
+  .hero h1{font-size:clamp(24px,6.1vw,31px);margin:7px 0 9px}
+  .hero p,:root[data-theme=dark] .hero p{display:none}
+  .hero .stats{padding-top:8px}.hero .stat{padding:2px 6px}
+  .studio-panel{padding:15px;margin-top:12px}
+  .studio-panel h2{font-size:21px}
+  .studio-panel>p{font-size:13px;margin:0 0 8px;line-height:1.35}
+  .studio-row{padding:8px 0}
+  .daily-panel .section-head{margin:12px 2px 7px}
+  .daily-panel .card{padding:14px}
+}
+
+/* V12 design lab — common glass system, three distinct information architectures.
+   The original study engine, routes, vocabulary and storage schema are unchanged. */
+:root{--vw-radius:24px;--vw-gap:16px;--vw-blur:18px;--ambient-a:rgba(0,178,137,.16);--ambient-b:rgba(111,153,213,.15);--surface:rgba(255,255,255,.72);--card:#fdfefe;--line:#cbd6db;--mint:#e0f2ec;--bg:#f3f5f7;--green:#006f59;--green-dark:#055846;--ink:#17202b;--muted:#52606b;--focus:#007f68}
+:root[data-theme=dark]{--surface:rgba(255,255,255,.055);--card:#131719;--bg:#0a0b0d;--ink:#f7f8f8;--muted:#b7c1c8;--line:#384248;--green:#126d58;--green-dark:#a8e8d8;--mint:#223c33;--ambient-a:rgba(0,178,137,.13);--ambient-b:rgba(182,140,75,.10);--focus:#a8e8d8}
+body{font-size:16px;line-height:1.55;letter-spacing:-.006em;background-attachment:fixed;min-height:100dvh}
+:root body .app{max-width:1180px;padding-inline:clamp(16px,3vw,34px)}
+.top{margin-top:12px;border-radius:20px;position:sticky;top:8px;padding:8px 14px;background:var(--surface);backdrop-filter:blur(var(--vw-blur));box-shadow:0 12px 40px #0000000a}
+.top-start{gap:10px}.brand{font-size:21px;font-weight:840;letter-spacing:-.06em}.brand span:first-child{font-weight:550}.theme-toggle{width:42px;height:42px;min-width:42px}
+.preview-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green-dark);margin-left:4px;vertical-align:middle}
+:root body .card,:root body .mode-card,:root body .hero{border:1px solid var(--line);border-radius:var(--vw-radius);background:var(--surface);box-shadow:inset 0 1px 0 #ffffff14,0 6px 24px #00000006;backdrop-filter:blur(var(--vw-blur))}
+.card,.mode-card{min-width:0;overflow-wrap:anywhere}
+:root body .btn{font-size:14px;min-height:44px;border-radius:13px;font-weight:700;transition:background .16s ease,transform .15s ease,border .15s ease}
+.btn:active:not(:disabled),.mode-card:active:not(:disabled),.pill:active:not(:disabled){transform:scale(.985)}
+:root body .btn.ghost{background:transparent;border-color:var(--line)}
+:root body .btn.secondary{border:1px solid var(--line);background:var(--mint);color:var(--green-dark)}
+:root body .hero{padding:26px 28px}
+:root body .hero h1{font-size:clamp(32px,4.2vw,56px);font-weight:760;letter-spacing:-.055em;line-height:1.02;margin:10px 0 8px}
+:root body .hero p{display:block;color:var(--muted);max-width:44ch;font-size:15px;margin:6px 0 18px;font-weight:450}
+:root body .hero .stats{border-top:1px solid var(--line);border-bottom:0;padding:16px 0 0;margin-top:12px}
+.hero .stat b{font-size:30px;font-weight:730}.hero .stat small{font-size:13px}
+#home .section-head h2,#practiceHome .section-head h2{font-size:19px;font-weight:730}
+.section-head{align-items:baseline;gap:8px}.section-head h1{font-size:clamp(27px,4vw,36px);letter-spacing:-.045em;font-weight:760}.section-head .sub{font-size:13px}
+.card h2{letter-spacing:-.035em;font-weight:760}.card .meaning,.card .small{line-height:1.5}.sub,.meta{line-height:1.4}
+.daily-panel .section-head{margin:8px 2px 10px}.daily-panel .card{padding:22px;position:relative;overflow:hidden}
+.daily-feature{isolation:isolate;min-height:235px;display:flex;flex-direction:column;justify-content:center}
+.daily-feature .verb-row{position:relative;align-items:flex-start;gap:16px}.daily-feature .verb-row>div{max-width:100%}.daily-feature .progress{margin-top:18px;height:7px}.daily-feature .actions{margin-top:18px!important}
+#lessonTitle{font-size:24px!important;letter-spacing:-.04em}#lessonDesc{max-width:37ch;font-size:15px;margin-top:7px}.tag{border-radius:99px;background:var(--mint);color:var(--green-dark)}
+.studio-panel{margin:0;padding:21px}.studio-panel h2{font-weight:760;font-family:inherit!important;font-size:22px}.studio-panel>p{margin-bottom:13px;font-size:14px}
+.studio-row{min-height:80px;padding:12px 0}.studio-row h3{font-size:16px}.studio-row p{font-size:13px}.studio-symbol{width:40px;height:40px;border-radius:13px;background:var(--mint)}
+.frequency-intro h2{font-size:23px;margin:8px 0}.frequency-intro p{font-size:14px}
+#todayList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}#todayList .card{margin:0;padding:16px;min-height:107px;cursor:pointer}#todayList .verb{font-size:21px;overflow-wrap:anywhere}#todayList .meaning{font-size:13px}
+.home-footer{margin:0}.reference-panel,.tweak-trigger{font-size:13px;color:var(--muted);margin:7px 0 0;grid-column:1/-1}.reference-panel summary,.tweak-trigger{cursor:pointer;min-height:44px;display:inline-flex;align-items:center}.reference-content{padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px}.reference-content h3{margin:10px 0 4px;color:var(--ink)}.reference-content p{margin:4px 0 12px}.reference-content a{color:var(--green-dark)}.tweak-trigger{background:transparent;border:0;text-align:left;padding:0}
+.tweak-panel{width:min(440px,calc(100% - 28px));border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:24px}.tweak-panel::backdrop{background:#0007;backdrop-filter:blur(4px)}.tweak-panel label{display:grid;gap:8px;margin:18px 0}.tweak-panel input{accent-color:var(--green-dark);width:100%}
+.tabs .ico svg{width:20px;height:20px;display:block;margin:auto}.tabs button{font-size:12px;gap:4px}.tabs{width:min(calc(100% - 24px),520px);border-radius:999px}
+#practiceHome:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-items:start}
+#practiceHome>.section-head{grid-column:1/-1;margin:10px 0 0}
+#practiceHome>#studioPractice{grid-column:1/-1}#practiceHome>.card{margin:0}
+#practiceHome .mode-card{min-height:112px;padding:17px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:16px}
+#practiceHome .mode-card small{font-size:13px}
+#practiceHome>.card:nth-of-type(3),#practiceHome>.card:nth-of-type(4),#practiceHome>.card:nth-of-type(5){grid-column:1/-1}
+#practiceHome .mode-grid{gap:12px}
+#practiceHome .studio-panel,#home .studio-panel{overflow:visible}
+#library .library-kinds{gap:8px;margin:14px 0 20px;flex-wrap:wrap}
+#library .search{font-size:16px;min-height:44px;border-radius:13px;border-color:var(--line);background:var(--card)}
+#library .vocabulary-tools{border-radius:18px;padding:12px;background:var(--surface);border:1px solid var(--line);gap:10px}
+#generalLibraryList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vw-gap)}
+#generalLibraryList .word-card{margin:0;display:flex;flex-direction:column;gap:4px;padding:19px}
+#generalLibraryList .word-card .word-link{font-size:26px;letter-spacing:-.04em;min-height:35px}
+#generalLibraryList .word-card .actions{margin-top:auto;padding-top:12px}
+#generalLibraryCount{margin:16px 2px}
+#verbDetailPanel{max-width:880px;margin:auto}#verbDetailContent .card{padding:24px}
+#verbDetailContent .word-link,#verbDetailContent .verb{font-size:clamp(30px,5vw,46px)}
+#lesson,#review,#practiceSetup,#articlePage{max-width:820px;margin:0 auto}
+#lesson .section-head,#review .section-head{margin-top:4px}
+#lesson #sessionContent .card,#review #reviewContent .card{padding:28px;max-width:100%}
+#lesson #sessionContent .verb{font-size:clamp(30px,5vw,50px);letter-spacing:-.04em}
+#lesson> .actions{justify-content:space-between;margin-top:14px}
+#lesson .progress,#review .studio-task .progress{height:7px;border-radius:99px}
+#review .studio-task h2{font-size:clamp(24px,4vw,35px);margin:26px 0 12px}
+#review .studio-task .actions .btn{min-height:46px}
+#review .studio-task textarea{min-height:105px;background:var(--card)}
+#review .studio-task .model{background:var(--surface)}
+#review .studio-task .studio-token{font-weight:640;transition:transform .15s ease}
+#review .studio-task .studio-token:active{transform:scale(.985)}
+.progress-metric-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--vw-gap)}
+.progress-metric-grid .card{margin:0;padding:24px}.progress-metric-grid .card .sub{font-size:12px}
+#progressPage .section-head{margin-top:20px}#progressPage .card .btn{max-width:100%}
+:root body .card input,:root body textarea,:root body select{font-size:16px}
+button:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+:root[data-look=studio] #home:not(.hidden){display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.92fr);gap:var(--vw-gap);align-items:start}
+:root[data-look=studio] #home>.hero{grid-column:1/-1;display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:2px 24px}
+:root[data-look=studio] #home .hero .eyebrow,:root[data-look=studio] #home .hero h1,:root[data-look=studio] #home .hero p{grid-column:1}
+:root[data-look=studio] #home .hero p{margin-bottom:0}
+:root[data-look=studio] #home .hero .stats{grid-column:2;grid-row:1/4;border-top:0;border-left:1px solid var(--line);padding-left:12px;margin:0;align-items:center}
+:root[data-look=studio] #home>.daily-panel{grid-row:2;grid-column:1}
+:root[data-look=studio] #home>#studioHome{grid-row:2/4;grid-column:2}
+:root[data-look=studio] #home>.frequency-intro{grid-row:3;grid-column:1;margin:0}
+:root[data-look=studio] #home>.today-words,:root[data-look=studio] #home>.home-footer{grid-column:1/-1}
+@media(min-width:900px){
+  :root[data-look=studio] body{padding-bottom:32px}
+  :root[data-look=studio] .top{padding-right:14px}
+  :root[data-look=studio] .tabs{position:fixed;top:33px;bottom:auto;left:50%;width:385px;transform:translateX(-50%);padding:3px;box-shadow:none;background:var(--surface);z-index:25}
+  :root[data-look=studio] .tabs button{min-height:35px;display:flex;align-items:center;justify-content:center;flex-direction:row;font-size:13px}
+  :root[data-look=studio] .tabs .ico svg{width:15px;height:15px}
+}
+/* Atelier: a tactile card collection with a reading-first rhythm. */
+/* Console: a desktop rail and efficient task lists, not a reskin of the cards. */
+@media(max-width:899px){
+  #generalLibraryList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #todayList{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  :root body .app{padding-inline:13px}
+  .top{top:0;margin-top:0;border-radius:0 0 18px 18px;padding:7px 9px;margin-bottom:11px}.brand{font-size:20px}
+  :root body #home:not(.hidden){display:flex;flex-direction:column;gap:12px;align-items:stretch}
+  :root body #home>.hero{display:block;padding:18px 18px 14px}
+  :root body #home .hero h1{font-size:clamp(28px,7vw,37px);margin:7px 0}
+  :root body #home .hero p{font-size:13px;margin:6px 0 13px}
+  :root body #home .hero .stats{display:grid;border:0;border-top:1px solid var(--line);padding:9px 0 0;margin:8px 0 0}.hero .stat b{font-size:25px}.hero .stat small{font-size:11px}
+  .daily-panel .section-head{margin:4px 1px 7px}.daily-panel .card{min-height:auto;padding:17px}
+  #lessonTitle{font-size:23px!important}#lessonDesc{font-size:13px;line-height:1.4}
+  .daily-feature .actions{margin-top:10px!important}.daily-feature .progress{margin-top:13px}
+  #studioHome .studio-row{min-height:64px;padding:9px 0}.studio-panel{padding:16px}.studio-panel h2{font-size:21px}.studio-panel>p{font-size:13px;margin-bottom:5px}
+  .studio-row .btn{min-width:62px;padding:10px;font-size:13px}.studio-row h3{font-size:15px}.studio-row p{font-size:12px}
+  #todayList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#todayList .card{padding:12px}
+  #practiceHome:not(.hidden){display:flex;flex-direction:column;gap:12px}
+  #practiceHome>.section-head{margin:3px 0}#practiceHome>.card{width:100%}
+  #practiceHome .mode-card{padding:12px;min-height:98px}
+  #library .vocabulary-tools{padding:10px}#library .section-head{flex-wrap:wrap}
+  #generalLibraryList{grid-template-columns:1fr;gap:10px}
+  #generalLibraryList .word-card{padding:16px}
+  #lesson #sessionContent .card,#review #reviewContent .card,#verbDetailContent .card{padding:18px}
+  #review .studio-task h2{margin:16px 0 9px}.studio-task .task-prompt{font-size:16px}
+  .progress-metric-grid{grid-template-columns:1fr;gap:10px}.progress-metric-grid .card{padding:18px}
+  .tabs{bottom:calc(7px + env(safe-area-inset-bottom));width:min(calc(100% - 20px),460px);padding:4px}
+  .tabs button{min-height:49px;max-width:none;flex-basis:0;font-size:12px}
+}
+@media(max-width:360px){.top-start{gap:4px}.brand{font-size:18px}.daily-feature .actions .btn{flex:1;min-width:0}.studio-symbol{width:30px;height:30px}.studio-row h3{font-size:14px}.studio-row{gap:8px}.studio-row .btn{padding-inline:8px}.hero .stat b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Refinements from the desktop review: no dead columns, no obscured titles. */
+main{scroll-margin-top:145px}
+:root[data-look=studio] #home>.studio-panel{grid-row:2;align-self:stretch}
+:root[data-look=studio] #home>.daily-panel{align-self:stretch;display:flex;flex-direction:column}
+:root[data-look=studio] #home>.daily-panel .daily-feature{flex:1}
+:root[data-look=studio] #home>.frequency-intro{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;padding:17px 24px;gap:3px 20px}
+:root[data-look=studio] #home>.frequency-intro .sub,:root[data-look=studio] #home>.frequency-intro h2,:root[data-look=studio] #home>.frequency-intro p{grid-column:1;margin:0}
+:root[data-look=studio] #home>.frequency-intro .actions{grid-column:2;grid-row:1/4;align-self:center;margin:0}
+#practiceHome:not(.hidden){display:flex;flex-direction:column;align-items:stretch}
+#practiceHome #studioPractice{padding:18px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:transparent;border:0;backdrop-filter:none;box-shadow:none;padding-inline:0}
+#practiceHome #studioPractice h2,#practiceHome #studioPractice>p{grid-column:1/-1;margin:0}
+#practiceHome #studioPractice .studio-row{grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--vw-radius);padding:18px;backdrop-filter:blur(var(--vw-blur))}
+#practiceHome #studioPractice .studio-row .btn{width:100%;margin-top:auto}
+.practice-groups{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--vw-gap)}
+.practice-groups .practice-verbs{grid-row:1/3;margin:0;height:100%}
+.practice-groups .practice-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.practice-groups .practice-group .card{margin:0;flex:1}
+.practice-groups .practice-group .section-head{margin:0}
+@media(max-width:650px){
+  :root[data-look=studio] #home>.frequency-intro{display:block;padding:16px}
+  :root[data-look=studio] #home>.frequency-intro .actions{margin-top:10px}
+  #practiceHome #studioPractice{grid-template-columns:1fr 1fr}
+  #practiceHome #studioPractice .studio-row:first-of-type{grid-column:1/-1;flex-direction:row;align-items:center}
+  #practiceHome #studioPractice .studio-row:first-of-type .btn{width:auto;margin:0}
+  #practiceHome #studioPractice .studio-row{padding:14px}
+  .practice-groups{display:flex;flex-direction:column}
+}
+/* Dedicated listening player: sound and recall occupy the visual center. */
+.studio-task:has(#studioAudioStatus) .studio-step{margin-bottom:18px}
+.studio-task:has(#studioAudioStatus) .task-prompt{margin-bottom:25px}
+.studio-task:has(#studioAudioStatus) .actions:has([data-studio-action="normal"]){display:flex;justify-content:center;align-items:center;gap:12px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--control);min-height:110px}
+.studio-task [data-studio-action="normal"]{min-width:132px}
+.studio-task [data-studio-action="normal"]::before{content:'▶';font-size:14px}
+.studio-task [data-studio-action="slow"]::before{content:'0.7×';font-weight:750;font-size:12px}
+.tweak-trigger[href]{text-decoration:underline}
+@media(max-width:650px){.studio-task:has(#studioAudioStatus) .actions:has([data-studio-action="normal"]){padding:15px 11px;min-height:91px}.studio-task [data-studio-action="normal"]{min-width:0}}
+:root[data-look=studio] #home>#studioHome{grid-row:2}
+@media(max-width:650px){
+  :root[data-look] body #home:not(.hidden){display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important}
+  :root[data-look] body #home>.hero{display:block!important;padding:16px!important;min-height:0!important}
+  :root[data-look] body #home>.hero h1{font-size:clamp(28px,7vw,37px)!important;margin:8px 0!important}
+  :root[data-look] body #home>.hero p{display:block!important;margin:6px 0 12px!important;font-size:13px!important}
+  :root[data-look] body #home .hero .stats{display:grid!important;border:0!important;border-top:1px solid var(--line)!important;padding:9px 0 0!important;margin:8px 0 0!important}
+  :root[data-look] body #home>.daily-panel{display:block!important;align-self:stretch!important}
+  :root[data-look] body #home>.daily-panel .daily-feature{min-height:0!important;display:block!important;padding:16px!important}
+  :root[data-look] body #home>.daily-panel .daily-feature .verb-row{flex-wrap:wrap}
+  :root[data-look] body #home>.studio-panel{padding:16px!important;align-self:stretch!important}
+  :root[data-look=studio] body #home>.frequency-intro{display:block!important;padding:16px!important}
+  :root[data-look] body #home .hero .stat{min-width:0;padding:2px 6px}
+}
+#verbDetailContent .eyebrow,.detail .eyebrow{color:var(--muted)}
+:root body .studio-task textarea{font-family:inherit;font-weight:450;line-height:1.55}
+@media(max-width:650px){
+  :root[data-look] body #home>.daily-panel .daily-feature .verb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:7px}
+  :root[data-look] body #home>.daily-panel .daily-feature .verb-row>div{min-width:0}
+  .daily-feature .actions{display:grid;grid-template-columns:1.4fr 1fr;gap:7px}.daily-feature .actions .btn{min-width:0;font-size:13px;padding:9px 10px}
+  .studio-task:has(#studioAudioStatus) .actions:has([data-studio-action="normal"]){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .studio-task:has(#studioAudioStatus) [data-studio-action="normal"],.studio-task:has(#studioAudioStatus) [data-studio-action="slow"]{min-width:0;white-space:normal;word-break:normal;overflow-wrap:normal;padding:11px 6px}
+}
+@media(max-width:380px){
+  .studio-task:has(#studioAudioStatus) .actions:has([data-studio-action="normal"]){grid-template-columns:1fr}
+  .studio-task:has(#studioAudioStatus) .actions:has([data-studio-action="normal"]) .btn{width:100%}
+  .daily-feature .actions{grid-template-columns:1fr}
+}
+/* Reading-focused detail panels: meaningful sections, not one uninterrupted dump. */
+.detail-lead{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.detail-lead .verb-row{margin-top:8px}.detail-lead h2{font-size:clamp(34px,5vw,47px)!important;letter-spacing:-.05em}
+.detail-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:start}
+.detail-block{min-width:0}.detail-block h3{margin:0 0 12px;font-size:17px;letter-spacing:-.015em}
+.detail-block .table{margin:0}.detail-block .casebox,.detail-block .example{margin:0 0 8px;padding:12px}
+.detail-block:has(.table),.detail-block:has(.example-study){grid-row:span 2}
+.detail-end{grid-column:1/-1}
+#lesson:not(.hidden){padding-bottom:84px}
+#lesson>.actions{position:sticky;bottom:82px;margin-top:12px;padding:10px 12px;z-index:15;background:var(--surface);backdrop-filter:blur(var(--vw-blur));border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px #0000000e;flex-wrap:nowrap}
+#lesson>.actions .btn{min-width:0;white-space:normal}
+@media(min-width:900px){:root[data-look=studio] #lesson>.actions{bottom:12px}}
+@media(max-width:650px){.detail-sections{display:flex;flex-direction:column;gap:14px}.detail-block{width:100%;border-bottom:1px solid var(--line);padding-bottom:12px}.detail-lead{padding-bottom:12px;margin-bottom:14px}.detail-lead h2{font-size:32px!important}#lesson>.actions{bottom:72px;margin-top:9px}}
+
+/* UNIFIED GLASS STUDIO
+   Daily Ritual shell, Card Atelier reading flow, Study Console library.
+   All surfaces inherit the same green glass tokens and real learner state. */
+:root{--vw-radius:24px;--vw-gap:16px;--vw-blur:18px}
+:root body .app{max-width:1180px}
+:root body .top{margin-bottom:20px}
+:root[data-look=studio] #home .hero h1{letter-spacing:-.04em}
+:root[data-look=studio] #home .hero{padding-block:20px}
+#home .daily-feature{background:var(--surface)}
+#home .daily-panel .section-head{margin-top:0}
+#home .studio-panel h2{letter-spacing:-.03em}
+#home .frequency-intro{margin:0}
+#home .home-footer{margin-top:8px}
+#home .reference-panel{margin-bottom:-10px}
+#home .reference-content{max-width:75ch}
+#home>.tweak-trigger{margin-block:0;min-height:36px}
+#home .hero .stats b,#sessionStep,#reviewProgress{font-variant-numeric:tabular-nums}
+/* The learning surface becomes a calm, readable stack instead of a dashboard. */
+#lesson,#review{max-width:740px;margin-inline:auto}
+#lesson #sessionContent .card,#review .studio-task{
+  position:relative;border-radius:var(--vw-radius);
+  box-shadow:0 6px 0 -3px var(--mint),0 12px 0 -6px var(--line);
+  padding:clamp(20px,4vw,36px);
+}
+#lesson .detail-sections{grid-template-columns:1fr;gap:15px}
+#lesson .detail-block{border-bottom:1px solid var(--line);padding-bottom:14px}
+#lesson .detail-block:has(.table),#lesson .detail-block:has(.example-study){grid-row:auto}
+#lesson .detail-lead h2,#lesson .detail-lead .verb{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}
+#review .studio-task h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.03em;font-size:clamp(27px,4vw,38px)}
+#review .studio-task .task-prompt{max-width:60ch}
+#review .studio-task .studio-token{font-size:16px;min-height:44px}
+#practiceHome .studio-row>.studio-symbol{border-radius:50%}
+#practiceHome #studioPractice .studio-row{box-shadow:0 4px 0 -2px var(--mint);border-radius:var(--vw-radius)}
+/* Compact searchable dictionary, while retaining full examples and individual controls. */
+#library #generalLibraryList{display:grid;grid-template-columns:1fr;gap:8px}
+#library #generalLibraryList .word-card{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.3fr) minmax(220px,.9fr);
+  grid-template-rows:auto auto auto;gap:3px 20px;align-items:center;
+  padding:16px 21px;border-radius:18px;margin:0;
+}
+#library #generalLibraryList .word-card .verb-row{grid-column:1;grid-row:1/4;align-self:center;min-width:0}
+#library #generalLibraryList .word-card>.small,#library #generalLibraryList .word-card>.meta{grid-column:2;min-width:0}
+#library #generalLibraryList .word-card>.small{font-size:14px;line-height:1.55;color:var(--ink)}
+#library #generalLibraryList .word-card .word-link{font-size:23px;min-height:0;line-height:1.25}
+#library #generalLibraryList .word-card .meaning{font-size:15px;margin-top:3px}
+#library #generalLibraryList .word-card .actions{grid-column:3;grid-row:1/4;justify-content:flex-end;align-self:center;padding:0;margin:0;gap:6px;flex-wrap:wrap}
+#library #generalLibraryList .word-card .actions .btn{min-height:42px;padding:8px 10px;font-size:13px}
+#library #generalLibraryList .word-card:hover{border-color:var(--focus)}
+#library .word-card .word-card-open:focus-visible{outline-offset:2px}
+#library #generalLibraryCount{font-variant-numeric:tabular-nums}
+#library #verbDetailContent .detail-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+#library #verbDetailContent .detail-block{border:0}
+#library #verbDetailContent .detail-sections .detail-end{grid-column:1/-1}
+:root body input,:root body select,:root body textarea{caret-color:var(--green-dark)}
+::selection{background:var(--mint);color:var(--ink)}
+@media(max-width:850px){
+  #library #generalLibraryList .word-card{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto auto auto;gap:6px 14px}
+  #library #generalLibraryList .word-card .verb-row{grid-row:1/4}
+  #library #generalLibraryList .word-card .actions{grid-column:1/-1;grid-row:4;justify-content:flex-start;border-top:1px solid var(--line);padding-top:8px}
+}
+@media(min-width:900px){:root[data-look=studio] body #lesson>.actions{bottom:12px}}
+@media(max-width:650px){
+  :root body .top{margin-bottom:12px}
+  :root[data-look=studio] body #home>.hero{padding:16px!important}
+  #home .hero p{line-height:1.5}
+  #home .daily-panel .section-head{margin-top:3px}
+  #library #generalLibraryList .word-card{display:flex;flex-direction:column;align-items:stretch;padding:15px;border-radius:17px;gap:4px}
+  #library #generalLibraryList .word-card .word-link{font-size:23px}
+  #library #generalLibraryList .word-card .actions{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;justify-content:flex-start;align-self:stretch}
+  #library #generalLibraryList .word-card .actions .btn{flex:1 1 auto;min-width:0;min-height:44px;font-size:13px;white-space:normal}
+  #review .studio-task h2{margin-top:18px}
+  #lesson .detail-block{padding-bottom:12px}
+  #lesson #sessionContent .card,#review #reviewContent .card{padding:18px}
+}
+@media(max-width:650px){
+  #library #generalLibraryList .word-card .verb-row{align-self:stretch}
+  #library #generalLibraryList .word-card .verb-row>div{min-width:0;width:100%;text-align:left}
+  #library #generalLibraryList .word-card .word-link{text-align:left}
+}

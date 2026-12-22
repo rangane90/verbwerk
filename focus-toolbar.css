@@ -1,0 +1,161 @@
+/* Self-hosted variable Latin and Latin Extended fonts; OFL licenses in fonts/. */
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(./fonts/instrument-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url(./fonts/instrument-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(./fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(./fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Unified focus toolbar — one navigation instance, one progress source. */
+:root{
+  --heading-font:'Instrument Sans Variable',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --ui-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  --mono-font:'JetBrains Mono Variable',ui-monospace,SFMono-Regular,Consolas,monospace;
+  --workspace-width:1080px;
+}
+:root body{font-family:var(--ui-font)}
+:root body .app{max-width:var(--workspace-width);padding-inline:clamp(14px,2.4vw,25px)}
+:root body :is(h1,h2,h3,.page-title,.verb,.word-link,#lessonTitle,#articleDayTitle,.brand){font-family:var(--heading-font)!important;font-weight:650;letter-spacing:-.02em}
+:root body #home .hero h1{font-family:var(--heading-font)!important;font-weight:700;letter-spacing:-.025em}
+:root body #home .daily-feature #lessonTitle{font-weight:700;letter-spacing:-.02em}
+:root body #library #generalLibraryList .word-link,:root body #todayList .verb{font-family:var(--heading-font)!important;font-weight:700;letter-spacing:-.02em}
+:root body #lesson .detail-lead h2,:root body #lesson .detail-lead .verb,:root body #review .studio-task h2,:root body #library #verbDetailContent .detail-lead h2{font-family:var(--heading-font)!important;font-weight:700;letter-spacing:-.02em}
+:root body .brand{font-weight:700;letter-spacing:-.03em}
+:root body .brand span:first-child{font-weight:700}
+:root body :is(.table td,.tag,.focus-count,.workspace-search kbd,#sessionStep,#reviewProgress,.studio-step span,.stat b,#pTotal,#pLessons,.frequency-rank){font-family:var(--mono-font);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+:root body .table td{font-size:13px;font-weight:450}
+:root body .table td:first-child{font-weight:400;color:var(--muted)}
+:root body .tag{font-size:11px;font-weight:500;letter-spacing:0}
+:root body .hero .stat b{font-weight:600;letter-spacing:-.03em}
+:root body .meaning{font-family:var(--ui-font);font-weight:450}
+:root body .top{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:10px;align-items:center;margin:14px 0 25px;padding:8px 12px;
+  min-height:62px;border-radius:20px;top:10px;z-index:30;
+}
+.top-start{display:flex;align-items:center;justify-self:start;min-width:0;gap:12px}
+.top-end{display:flex;align-items:center;justify-content:flex-end;justify-self:end;gap:8px;min-width:0}
+.toolbar-center{display:flex;align-items:center;justify-content:center;min-width:0;grid-column:2;grid-row:1}
+.toolbar-focus{min-width:148px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.toolbar-focus[hidden],.focus-meter[hidden]{display:none}
+.focus-caption{font-size:12px;color:var(--muted);font-weight:600;line-height:1.2}
+.focus-meter{display:flex;align-items:center;gap:10px;min-width:166px}
+.focus-track{height:5px;flex:1;background:var(--control);border-radius:8px;overflow:hidden}
+.focus-fill{height:100%;display:block;background:var(--accent);border-radius:8px;transition:width .20s var(--motion)}
+.focus-count{font-size:12px;color:var(--ink);white-space:nowrap;line-height:1}
+:root body .workspace-search{min-width:0;min-height:42px;width:auto;gap:8px;border-radius:12px;padding:8px 10px}
+:root body .workspace-search span{display:none}
+:root body .workspace-search kbd{font-size:11px;font-weight:550;padding:2px 6px}
+:root body .theme-toggle{border-radius:12px}
+:root body .back-button{border:0;background:transparent;gap:5px;font-weight:620;padding:8px 2px;font-size:14px;min-width:0;white-space:nowrap}
+.back-button svg{width:18px;height:18px;flex:none;color:var(--accent-ink)}
+:root body .back-button span{display:inline;white-space:nowrap}
+:root.focus-mode body .top-start .brand{padding-left:12px;border-left:1px solid var(--line);min-height:36px}
+:root.focus-mode body .top-start .back-button{color:var(--accent-ink)}
+:root:not(.focus-mode) body #backButton{display:none!important}
+:root.toolbar-has-progress #lesson>.section-head #sessionStep,:root.toolbar-has-progress #lesson>.progress,
+:root.toolbar-has-progress #review>.section-head #reviewProgress,
+:root.toolbar-has-progress #review .studio-task>.progress{display:none}
+/* Keep reading content separate from the chrome. */
+:root.focus-mode body #lesson>.section-head,:root.focus-mode body #review>.section-head{margin-top:7px;margin-bottom:16px}
+:root.focus-mode body #lesson #sessionContent .card{margin-top:0}
+@media(min-width:900px){
+  :root[data-look=studio] body{padding-left:0;padding-bottom:24px}
+  :root[data-look=studio] body .top .tabs{
+    display:flex;position:static;inset:auto;transform:none;width:auto;max-width:none;flex-direction:row;
+    justify-content:center;align-items:center;gap:3px;padding:4px;border-radius:999px;
+    background:var(--control);border:1px solid var(--line);box-shadow:none;backdrop-filter:none;
+  }
+  :root[data-look=studio] body .top .tabs::before,:root[data-look=studio] body .top .tabs::after{display:none;content:none}
+  :root[data-look=studio] body .top .tabs button{
+    display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:36px;
+    padding:7px 12px;max-width:none;border-radius:999px;font-size:13px;font-weight:600;
+  }
+  :root[data-look=studio] body .top .tabs button.active{
+    background:var(--card);color:var(--accent-ink);box-shadow:0 1px 3px #0001,inset 0 0 0 1px var(--line)
+  }
+  :root[data-look=studio] body .top .tabs .ico svg{height:15px;width:15px}
+  :root.focus-mode body .top .tabs{display:none!important}
+  :root.focus-mode body .top{grid-template-columns:minmax(260px,1fr) auto minmax(120px,1fr)}
+  :root.focus-mode body .toolbar-focus{min-width:205px}
+  :root.focus-mode body .focus-meter{min-width:205px}
+  :root[data-look=studio] body #lesson>.actions{bottom:12px}
+}
+@media(min-width:900px) and (max-width:1010px){
+  :root[data-look=studio] body .top .tabs button{padding-inline:10px;gap:4px}
+  :root.focus-mode body .top-start{gap:7px}
+  :root.focus-mode body .top-start .brand{padding-left:8px}
+}
+@media(max-width:899px){
+  :root[data-look=studio] body{padding-left:0;padding-bottom:86px}
+  :root[data-look=studio] body .tabs{
+    display:flex;position:fixed;top:auto;bottom:calc(7px + env(safe-area-inset-bottom));left:50%;right:auto;
+    width:min(calc(100% - 20px),460px);max-width:460px;transform:translateX(-50%);
+    flex-direction:row;align-items:center;justify-content:center;gap:2px;padding:5px;border-radius:20px;
+  }
+  :root[data-look=studio] body .tabs::before,:root[data-look=studio] body .tabs::after{display:none;content:none}
+  :root[data-look=studio] body .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;max-width:none;font-size:12px;padding:6px}
+  :root[data-look=studio] body .tabs .ico svg{width:20px;height:20px}
+  :root body .top{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:7px;padding:7px 9px;margin:0 0 16px;top:0;border-radius:0 0 16px 16px;min-height:57px}
+  .top-start{grid-column:1;grid-row:1}
+  .top-end{grid-column:2;grid-row:1;gap:6px}
+  :root body .toolbar-center{display:none;grid-column:1/-1;grid-row:2}
+  :root.focus-mode body .toolbar-center{display:flex}
+  :root.focus-mode body .top{grid-template-rows:auto auto}
+  .toolbar-focus{display:flex;flex-direction:row;min-width:0;justify-content:center;gap:9px;width:100%;padding:5px 8px 3px}
+  .focus-caption{font-size:12px;white-space:nowrap}
+  .focus-meter{min-width:0;flex:1}
+  .focus-track{max-width:none}
+  :root body .workspace-search{width:40px;min-width:40px;height:42px;padding:0;justify-content:center}
+  :root body .workspace-search kbd{display:none}
+  :root body .top .brand{font-size:19px;white-space:nowrap}
+  :root.focus-mode body .top-start{gap:6px;max-width:100%}
+  :root.focus-mode body .top-start .brand{font-size:17px;padding-left:7px}
+  :root.focus-mode body .top-start .brand span:last-child{display:none}
+  :root.focus-mode body #backButton{min-width:0;max-width:100%;font-size:13px;gap:1px}
+  :root.focus-mode body #backButton span{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+  :root.focus-mode body #backButton svg{width:15px;height:15px}
+  :root.focus-mode body #lesson>.actions{bottom:72px}
+}
+@media(max-width:400px){
+  :root.focus-mode body .top-start .brand{font-size:15px;padding-left:5px}
+  :root.focus-mode body #backButton span{max-width:95px}
+  :root.focus-mode body .top-start{gap:4px}
+  :root body .top-end{gap:4px}
+  :root body .workspace-search,:root body .theme-toggle{width:40px;min-width:40px}
+}
+@media(max-width:350px){
+  :root.focus-mode body .top-start .brand{font-size:14px}
+  :root.focus-mode body #backButton span{max-width:65px}
+  :root.focus-mode body #backButton{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.focus-fill{transition:none}}
+
+@media(max-width:350px){:root.focus-mode body #backButton span{font-size:0;max-width:none}:root.focus-mode body #backButton span::after{content:attr(data-short-label);font-size:12px}}
+@media(max-width:899px){.focus-caption{max-width:48%;overflow:hidden;text-overflow:ellipsis}}
