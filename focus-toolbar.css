@@ -38,9 +38,13 @@
   --ui-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
   --mono-font:'JetBrains Mono Variable',ui-monospace,SFMono-Regular,Consolas,monospace;
   --workspace-width:1080px;
+  --vw-safe-top:env(safe-area-inset-top,0px);
+  --vw-safe-bottom:env(safe-area-inset-bottom,0px);
+  --vw-safe-left:env(safe-area-inset-left,0px);
+  --vw-safe-right:env(safe-area-inset-right,0px);
 }
 :root body{font-family:var(--ui-font)}
-:root body .app{max-width:var(--workspace-width);padding-inline:clamp(14px,2.4vw,25px)}
+:root body .app{max-width:var(--workspace-width);padding-top:var(--vw-safe-top);padding-left:max(clamp(14px,2.4vw,25px),var(--vw-safe-left));padding-right:max(clamp(14px,2.4vw,25px),var(--vw-safe-right))}
 :root body :is(h1,h2,h3,.page-title,.verb,.word-link,#lessonTitle,#articleDayTitle,.brand){font-family:var(--heading-font)!important;font-weight:650;letter-spacing:-.02em}
 :root body #home .hero h1{font-family:var(--heading-font)!important;font-weight:700;letter-spacing:-.025em}
 :root body #home .daily-feature #lessonTitle{font-weight:700;letter-spacing:-.02em}
@@ -57,7 +61,7 @@
 :root body .top{
   display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   gap:10px;align-items:center;margin:14px 0 25px;padding:8px 12px;
-  min-height:62px;border-radius:20px;top:10px;z-index:30;
+  min-height:62px;border-radius:20px;top:calc(10px + var(--vw-safe-top));z-index:30;
 }
 .top-start{display:flex;align-items:center;justify-self:start;min-width:0;gap:12px}
 .top-end{display:flex;align-items:center;justify-content:flex-end;justify-self:end;gap:8px;min-width:0}
@@ -113,7 +117,7 @@
   :root.focus-mode body .top-start .brand{padding-left:8px}
 }
 @media(max-width:899px){
-  :root[data-look=studio] body{padding-left:0;padding-bottom:86px}
+  :root[data-look=studio] body{padding-left:0;padding-bottom:calc(86px + var(--vw-safe-bottom))}
   :root[data-look=studio] body .tabs{
     display:flex;position:fixed;top:auto;bottom:calc(7px + env(safe-area-inset-bottom));left:50%;right:auto;
     width:min(calc(100% - 20px),460px);max-width:460px;transform:translateX(-50%);
@@ -122,7 +126,7 @@
   :root[data-look=studio] body .tabs::before,:root[data-look=studio] body .tabs::after{display:none;content:none}
   :root[data-look=studio] body .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;max-width:none;font-size:12px;padding:6px}
   :root[data-look=studio] body .tabs .ico svg{width:20px;height:20px}
-  :root body .top{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:7px;padding:7px 9px;margin:0 0 16px;top:0;border-radius:0 0 16px 16px;min-height:57px}
+  :root body .top{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;gap:7px;padding:7px 9px;margin:0 0 16px;top:var(--vw-safe-top);border-radius:0 0 16px 16px;min-height:57px}
   .top-start{grid-column:1;grid-row:1}
   .top-end{grid-column:2;grid-row:1;gap:6px}
   :root body .toolbar-center{display:none;grid-column:1/-1;grid-row:2}
@@ -141,7 +145,7 @@
   :root.focus-mode body #backButton{min-width:0;max-width:100%;font-size:13px;gap:1px}
   :root.focus-mode body #backButton span{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:130px}
   :root.focus-mode body #backButton svg{width:15px;height:15px}
-  :root.focus-mode body #lesson>.actions{bottom:72px}
+  :root.focus-mode body #lesson>.actions{bottom:calc(82px + var(--vw-safe-bottom))}
 }
 @media(max-width:400px){
   :root.focus-mode body .top-start .brand{font-size:15px;padding-left:5px}
@@ -159,3 +163,7 @@
 
 @media(max-width:350px){:root.focus-mode body #backButton span{font-size:0;max-width:none}:root.focus-mode body #backButton span::after{content:attr(data-short-label);font-size:12px}}
 @media(max-width:899px){.focus-caption{max-width:48%;overflow:hidden;text-overflow:ellipsis}}
+
+/* Standalone iOS can draw beneath the status bar with viewport-fit=cover.
+   Reserve that space even when the toolbar sticks during scroll. */
+:root body::before{content:"";position:fixed;inset:0 0 auto;height:var(--vw-safe-top);background:var(--bg);z-index:40;pointer-events:none}
