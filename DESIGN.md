@@ -23,3 +23,6 @@ Use a single surface per section with hairline-divided rows. Canvas #F5F5F7 / #1
 
 ## Sprachlabor type system
 Amit selected the language-lab direction. DM Mono regular, self-hosted with its SIL OFL license, is the lexical face for the home greeting, German words, study sentences, token drills, conjugations and measured progress. Native sans remains the calm, readable interface face for controls, translations, section labels and explanatory text. The same typography roles apply in both themes and across all routes, preserving the safe-area correction, study logic, local storage and vocabulary. Retired display-font assets remain in the repository for the preceding version but are no longer loaded or precached by this release.
+
+## App-wide DM Mono
+Amit confirmed he wants DM Mono everywhere, not a paired system. DM Mono is now the sole UI, reading, lexical and metrics font family, including controls and navigation. System monospace is a fallback only for unsupported characters or unavailable font. The neutral glass palette, core data and learning flows are unchanged.

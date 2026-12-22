@@ -7,7 +7,7 @@
 /* Unified focus toolbar — one navigation instance, one progress source. */
 :root{
   --heading-font:var(--ui-font);
-  --ui-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;
+  --ui-font:var(--mono-font);
   --mono-font:'DM Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
   --workspace-width:1080px;
   --vw-safe-top:env(safe-area-inset-top,0px);
@@ -161,3 +161,9 @@
 /* Classic reviews and article/general exercises use the lexical face only where learners read or enter German. */
 :root[data-look=studio] body #reviewContent>.card:not(.empty):not(.studio-task)>h2:not(:has(b[lang=de]),:has(b)){font-family:var(--mono-font)!important;font-size:clamp(25px,7vw,34px)!important;font-weight:400!important;letter-spacing:-.035em!important;overflow-wrap:anywhere;line-height:1.2}
 :root[data-look=studio] body #reviewContent :is(h2 b,.quizopt[lang=de],#generalTypedAnswer){font-family:var(--mono-font)!important;font-weight:400;overflow-wrap:anywhere}
+
+/* App-wide DM Mono. Keep one font source for menus, forms, prose and learning text. */
+:root, :root body, :root body :where(*):not(svg):not(svg *){font-family:var(--mono-font)!important}
+:root body :is(button,input,select,textarea,option){font-family:var(--mono-font)!important}
+:root body :is(p,.meaning,.sub,.small,.footer-note){overflow-wrap:anywhere}
+:root body :is(.btn,.mode-card,.quizopt,.pill){min-width:0;overflow-wrap:anywhere}
