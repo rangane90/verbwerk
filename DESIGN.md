@@ -20,3 +20,6 @@ The desktop sidebar is retired. A centered 1080px workspace uses a floating glas
 
 ## Final editorial distillation
 Use a single surface per section with hairline-divided rows. Canvas #F5F5F7 / #111113, content rgba(255,255,255,.78) / rgba(28,28,31,.75), flat cobalt CTAs and focus rings. Prioritize session actions rather than decorative grids, use 4–8px related elements and 24–32px section rhythm, one 1.75px SVG icon vocabulary, 170ms ease-out states and .985 press feedback. See AUDIT.md for evidence and specific remediations. The distributed code removes retired prototype rules; original educational data/logic remains unchanged.
+
+## Sprachlabor type system
+Amit selected the language-lab direction. DM Mono regular, self-hosted with its SIL OFL license, is the lexical face for the home greeting, German words, study sentences, token drills, conjugations and measured progress. Native sans remains the calm, readable interface face for controls, translations, section labels and explanatory text. The same typography roles apply in both themes and across all routes, preserving the safe-area correction, study logic, local storage and vocabulary. Retired display-font assets remain in the repository for the preceding version but are no longer loaded or precached by this release.
